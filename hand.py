@@ -98,13 +98,32 @@ class Hand:
             return card
         return None
 
-    def play_random_card(self):
-        """Play a random card (for AI)."""
+    def play_random_card(self, available_mana):
+        """
+        Play a random card that the AI can afford (for AI).
+
+        Args:
+            available_mana: Amount of mana available
+
+        Returns:
+            The card that was played, or None
+        """
         if self.cards:
             import random
-            index = random.randint(0, len(self.cards) - 1)
-            return self.play_card(index)
+            # Get affordable cards
+            affordable = [i for i, card in enumerate(self.cards) if card.mana_cost <= available_mana]
+            if affordable:
+                index = random.choice(affordable)
+                return self.play_card(index)
         return None
+
+    def get_affordable_cards(self, available_mana):
+        """Get list of cards that can be played with available mana."""
+        return [card for card in self.cards if card.mana_cost <= available_mana]
+
+    def can_play_card(self, card, available_mana):
+        """Check if a card can be played with available mana."""
+        return card in self.cards and card.mana_cost <= available_mana
 
     def is_empty(self):
         """Check if the hand is empty."""
