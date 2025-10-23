@@ -8,6 +8,7 @@ def main():
     """Main entry point for the card game."""
     # Initialize Pygame
     pygame.init()
+    # more
 
     # Set up the display
     SCREEN_WIDTH = 1000
